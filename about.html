@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Oakhurst Real Estate | Local Experts</title>
+    <meta name="description" content="Learn about Oakhurst CA Real Estate - your trusted local real estate experts with 20+ years of experience serving Oakhurst and surrounding areas.">
+    
+    <!-- Same head content as index.html -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        :root {
+            --dark-green: #1a3b2e;
+            --gold: #c6a15b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        /* Team Member Card */
+        .team-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        
+        .team-card img {
+            transition: transform 0.8s ease;
+        }
+        
+        .team-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .team-social {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26,59,46,0.95), transparent);
+            padding: 20px;
+            transition: bottom 0.5s ease;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .team-card:hover .team-social {
+            bottom: 0;
+        }
+        
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .team-social a:hover {
+            background: var(--gold);
+            transform: rotate(360deg);
+        }
+        
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--gold);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 2px solid white;
+        }
+        
+        /* Counter Animation */
+        .counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gold);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .counter::after {
+            content: '+';
+            position: absolute;
+            right: -20px;
+            top: 0;
+            color: var(--gold);
+        }
+        
+        /* Value Card */
+        .value-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+        
+        .value-card .icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(198,161,91,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover .icon {
+            background: var(--gold);
+            color: white;
+            transform: rotate(360deg);
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: var(--gold);
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        /* Gold Text */
+        .gold-text {
+            color: var(--gold);
+        }
+        
+        .btn-gold {
+            background-color: var(--gold);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            background-color: #b58f4a;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Sticky Header (Same as index.html) -->
+    <header class="sticky-header bg-white/90 backdrop-blur-md shadow-lg" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-home text-3xl" style="color: var(--gold);"></i>
+                    <span class="font-bold text-2xl" style="color: var(--dark-green);">Oakhurst<span class="gold-text">CA</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Home</a>
+                    <a href="properties.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Properties</a>
+                    <a href="about.html" class="nav-link font-medium gold-text border-b-2 border-gold pb-1">About</a>
+                    <a href="services.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Services</a>
+                    <a href="blog.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Blog</a>
+                    <a href="contact.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Contact</a>
+                </div>
+                
+                <a href="contact.html#consultation" class="hidden md:block btn-gold px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition">
+                    Schedule Consultation
+                </a>
+                
+                <button class="md:hidden text-2xl" id="menu-btn" style="color: var(--dark-green);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu hidden md:hidden mt-4 bg-white rounded-lg shadow-xl p-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Home</a>
+                    <a href="properties.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Properties</a>
+                    <a href="about.html" class="py-2 px-4 bg-gold/10 text-gold rounded transition">About</a>
+                    <a href="services.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Services</a>
+                    <a href="blog.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Blog</a>
+                    <a href="contact.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Contact</a>
+                    <a href="contact.html#consultation" class="btn-gold text-center py-2 rounded-full">Schedule Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-20 overflow-hidden" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-gold rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">About Us</h1>
+                <p class="text-xl text-white/90 max-w-2xl">Your trusted local real estate experts serving Oakhurst for over 20 years</p>
+                
+                <div class="flex items-center space-x-2 text-white/80 mt-6">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <i class="fas fa-chevron-right text-sm"></i>
+                    <span class="text-white">About</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-6" style="color: var(--dark-green);">Our Story</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        Founded in 2004, Oakhurst CA Real Estate has grown from a small local office to one of the most trusted real estate agencies in the region. Our journey began with a simple mission: to provide exceptional real estate services with integrity, transparency, and local expertise.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                        Today, we're proud to have helped hundreds of families find their dream homes and assisted numerous investors in building successful property portfolios. Our deep roots in the community and extensive market knowledge make us the preferred choice for real estate in Oakhurst.
+                    </p>
+                    
+                    <div class="flex items-center space-x-8">
+                        <div>
+                            <div class="counter text-5xl font-bold gold-text" data-target="20">20</div>
+                            <p class="text-gray-600">Years Experience</p>
+                        </div>
+                        <div>
+                            <div class="counter text-5xl font-bold gold-text" data-target="500">500</div>
+                            <p class="text-gray-600">Homes Sold</p>
+                        </div>
+                        <div>
+                            <div class="counter text-5xl font-bold gold-text" data-target="98">98</div>
+                            <p class="text-gray-600">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Our Team" 
+                         class="rounded-2xl shadow-2xl">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-2xl">
+                        <div class="flex items-center space-x-4">
+                            <div class="stars text-2xl">
+                                <i class="fas fa-star gold-text"></i>
+                                <i class="fas fa-star gold-text"></i>
+                                <i class="fas fa-star gold-text"></i>
+                                <i class="fas fa-star gold-text"></i>
+                                <i class="fas fa-star-half-alt gold-text"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold">4.9/5 Rating</div>
+                                <p class="text-sm text-gray-600">From 200+ reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Mission -->
+                <div class="value-card" data-aos="fade-up">
+                    <div class="icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--dark-green);">Our Mission</h3>
+                    <p class="text-gray-600">To provide exceptional real estate services through personalized attention, market expertise, and unwavering commitment to our clients' goals. We strive to make every transaction smooth, transparent, and successful.</p>
+                </div>
+                
+                <!-- Vision -->
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--dark-green);">Our Vision</h3>
+                    <p class="text-gray-600">To be the most trusted and respected real estate agency in Oakhurst, known for our integrity, innovation, and exceptional results. We envision a future where every client achieves their real estate dreams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--dark-green);">Why Choose Us</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">What sets us apart from other real estate agencies</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Trust & Integrity</h3>
+                    <p class="text-gray-600">We believe in honest, transparent dealings with every client</p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Local Expertise</h3>
+                    <p class="text-gray-600">Deep knowledge of Oakhurst neighborhoods and market trends</p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Proven Results</h3>
+                    <p class="text-gray-600">Track record of successful transactions and satisfied clients</p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Always available to answer your questions and concerns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--dark-green);">Meet Our Team</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Dedicated professionals committed to your real estate success</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Team Member 1 -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center bg-white">
+                        <h3 class="text-xl font-bold" style="color: var(--dark-green);">Sarah Johnson</h3>
+                        <p class="gold-text font-semibold mb-2">Founder & CEO</p>
+                        <p class="text-gray-600 text-sm">20+ years experience</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center bg-white">
+                        <h3 class="text-xl font-bold" style="color: var(--dark-green);">Michael Chen</h3>
+                        <p class="gold-text font-semibold mb-2">Senior Agent</p>
+                        <p class="text-gray-600 text-sm">15+ years experience</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center bg-white">
+                        <h3 class="text-xl font-bold" style="color: var(--dark-green);">Emily Rodriguez</h3>
+                        <p class="gold-text font-semibold mb-2">Listing Specialist</p>
+                        <p class="text-gray-600 text-sm">10+ years experience</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="David Thompson" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center bg-white">
+                        <h3 class="text-xl font-bold" style="color: var(--dark-green);">David Thompson</h3>
+                        <p class="gold-text font-semibold mb-2">Investment Specialist</p>
+                        <p class="text-gray-600 text-sm">12+ years experience</p>
+                    </div>
+                    <div class="team-social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--dark-green);">Our Journey</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Key milestones in our company's history</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="timeline-item" data-aos="fade-up">
+                    <h3 class="text-xl font-bold" style="color: var(--dark-green);">2004 - Company Founded</h3>
+                    <p class="text-gray-600">Sarah Johnson opens the first Oakhurst CA Real Estate office with just 3 agents.</p>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up">
+                    <h3 class="text-xl font-bold" style="color: var(--dark-green);">2010 - Expanded Services</h3>
+                    <p class="text-gray-600">Added property management and investment consultation services.</p>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up">
+                    <h3 class="text-xl font-bold" style="color: var(--dark-green);">2015 - 500th Home Sold</h3>
+                    <p class="text-gray-600">Celebrated selling our 500th home in the Oakhurst community.</p>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up">
+                    <h3 class="text-xl font-bold" style="color: var(--dark-green);">2018 - Top Agency Award</h3>
+                    <p class="text-gray-600">Received "Best Real Estate Agency" award from Oakhurst Chamber of Commerce.</p>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-up">
+                    <h3 class="text-xl font-bold" style="color: var(--dark-green);">2024 - 20th Anniversary</h3>
+                    <p class="text-gray-600">Celebrating 20 years of serving the Oakhurst community with pride.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--dark-green);">Client Testimonials</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">What our clients say about working with us</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Sarah and her team helped us find our dream home in Oakhurst. Their local knowledge and professional approach made the entire process smooth and stress-free."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">John Anderson</h4>
+                            <p class="text-sm text-gray-500">Home Buyer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Sold our house above asking price! Michael's marketing strategy and negotiation skills were outstanding. Highly recommended!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Patricia Williams</h4>
+                            <p class="text-sm text-gray-500">Home Seller</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars mb-4">
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star gold-text"></i>
+                        <i class="fas fa-star-half-alt gold-text"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"As an investor, I appreciate their market insights and investment advice. They've helped me build a profitable portfolio over the years."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Robert Chen</h4>
+                            <p class="text-sm text-gray-500">Investor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4" data-aos="fade-up">Ready to Work With Us?</h2>
+            <p class="text-white/90 text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up">Let's discuss your real estate goals and how we can help you achieve them</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up">
+                <a href="contact.html" class="btn-gold px-8 py-4 rounded-full text-lg font-semibold inline-flex items-center justify-center">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Schedule Consultation
+                </a>
+                <a href="properties.html" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-dark-green transition inline-flex items-center justify-center">
+                    <i class="fas fa-home mr-2"></i>
+                    Browse Properties
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <!-- Same footer as index.html -->
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-home text-3xl gold-text"></i>
+                        <span class="font-bold text-2xl">Oakhurst<span class="gold-text">CA</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for real estate in Oakhurst, California.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white transition">Properties</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Investment Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt gold-text mt-1"></i>
+                            <span class="text-gray-400">40307 CA-41, Oakhurst, CA 93644</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span class="text-gray-400">(559) 555-0123</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span class="text-gray-400">info@oakhurstrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Oakhurst CA Real Estate. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/three-animations.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+        });
+        
+        // Counter Animation
+        function animateCounter() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Start counter animation when element is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        
+        observer.observe(document.querySelector('.counter').parentElement);
+        
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 p-4 rounded-lg shadow-xl z-50 animate-slideIn ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle'
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator - Oakhurst Real Estate</title>
+    <meta name="description" content="Calculate your monthly mortgage payments, see amortization schedules, and determine your home buying budget in Oakhurst, CA.">
+    
+    <!-- Same head content -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        :root {
+            --dark-green: #1a3b2e;
+            --gold: #c6a15b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        /* Calculator Card */
+        .calculator-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        /* Input Range Slider */
+        .range-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(198,161,91,0.3);
+            transition: all 0.2s ease;
+        }
+        
+        .range-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        .result-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Amortization Table */
+        .amortization-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .amortization-table th {
+            background: var(--dark-green);
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+        
+        .amortization-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .amortization-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        /* Input Group */
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark-green);
+        }
+        
+        .input-value {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .number-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .number-input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(198,161,91,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Sticky Header -->
+    <header class="sticky-header bg-white/90 backdrop-blur-md shadow-lg" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-home text-3xl" style="color: var(--gold);"></i>
+                    <span class="font-bold text-2xl" style="color: var(--dark-green);">Oakhurst<span class="gold-text">CA</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Home</a>
+                    <a href="properties.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Properties</a>
+                    <a href="about.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">About</a>
+                    <a href="services.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Services</a>
+                    <a href="blog.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Blog</a>
+                    <a href="contact.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Contact</a>
+                </div>
+                
+                <a href="contact.html#consultation" class="hidden md:block btn-gold px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition">
+                    Schedule Consultation
+                </a>
+                
+                <button class="md:hidden text-2xl" id="menu-btn" style="color: var(--dark-green);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu hidden md:hidden mt-4 bg-white rounded-lg shadow-xl p-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Home</a>
+                    <a href="properties.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Properties</a>
+                    <a href="about.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">About</a>
+                    <a href="services.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Services</a>
+                    <a href="blog.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Blog</a>
+                    <a href="contact.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Contact</a>
+                    <a href="contact.html#consultation" class="btn-gold text-center py-2 rounded-full">Schedule Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-20 overflow-hidden" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-gold rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Mortgage Calculator</h1>
+                <p class="text-xl text-white/90 max-w-2xl">Calculate your monthly payments and see what you can afford</p>
+                
+                <div class="flex items-center space-x-2 text-white/80 mt-6">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <i class="fas fa-chevron-right text-sm"></i>
+                    <span class="text-white">Mortgage Calculator</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Calculator Form -->
+                <div class="lg:col-span-1">
+                    <div class="calculator-card" data-aos="fade-right">
+                        <h2 class="text-2xl font-bold mb-6" style="color: var(--dark-green);">Loan Details</h2>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Home Price</span>
+                                <span class="input-value" id="priceDisplay">$500,000</span>
+                            </div>
+                            <input type="range" class="range-slider" id="homePrice" min="50000" max="2000000" step="10000" value="500000" oninput="updateCalculator()">
+                            <input type="number" class="number-input mt-2" id="homePriceInput" value="500000" onchange="syncRange()">
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Down Payment</span>
+                                <span class="input-value" id="downPaymentDisplay">$100,000 (20%)</span>
+                            </div>
+                            <input type="range" class="range-slider" id="downPayment" min="0" max="1000000" step="5000" value="100000" oninput="updateCalculator()">
+                            <div class="flex gap-2 mt-2">
+                                <input type="number" class="number-input flex-1" id="downPaymentInput" value="100000" onchange="syncDownPayment()">
+                                <input type="number" class="number-input w-20" id="downPaymentPercent" value="20" onchange="updateDownPaymentFromPercent()">
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Interest Rate (%)</span>
+                                <span class="input-value" id="rateDisplay">6.5%</span>
+                            </div>
+                            <input type="range" class="range-slider" id="interestRate" min="1" max="15" step="0.1" value="6.5" oninput="updateCalculator()">
+                            <input type="number" class="number-input mt-2" id="interestRateInput" value="6.5" step="0.1" onchange="syncRate()">
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Loan Term (Years)</span>
+                                <span class="input-value" id="termDisplay">30 years</span>
+                            </div>
+                            <input type="range" class="range-slider" id="loanTerm" min="5" max="30" step="5" value="30" oninput="updateCalculator()">
+                            <select class="number-input mt-2" id="loanTermSelect" onchange="syncTerm()">
+                                <option value="5">5 years</option>
+                                <option value="10">10 years</option>
+                                <option value="15">15 years</option>
+                                <option value="20">20 years</option>
+                                <option value="25">25 years</option>
+                                <option value="30" selected>30 years</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Annual Property Tax</span>
+                                <span class="input-value" id="taxDisplay">$5,000</span>
+                            </div>
+                            <input type="range" class="range-slider" id="propertyTax" min="0" max="50000" step="500" value="5000" oninput="updateCalculator()">
+                            <input type="number" class="number-input mt-2" id="propertyTaxInput" value="5000" onchange="syncTax()">
+                        </div>
+                        
+                        <div class="input-group">
+                            <div class="input-label">
+                                <span>Annual Home Insurance</span>
+                                <span class="input-value" id="insuranceDisplay">$1,200</span>
+                            </div>
+                            <input type="range" class="range-slider" id="homeInsurance" min="0" max="10000" step="100" value="1200" oninput="updateCalculator()">
+                            <input type="number" class="number-input mt-2" id="homeInsuranceInput" value="1200" onchange="syncInsurance()">
+                        </div>
+                        
+                        <button class="btn-gold w-full py-4 rounded-xl text-lg font-semibold mt-6" onclick="calculateMortgage()">
+                            Calculate Payment
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Results -->
+                <div class="lg:col-span-2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <!-- Monthly Payment Card -->
+                        <div class="result-card" data-aos="fade-up">
+                            <div class="result-label">Monthly Payment</div>
+                            <div class="result-amount" id="monthlyPayment">$3,160</div>
+                            <div class="result-label">Principal & Interest</div>
+                        </div>
+                        
+                        <!-- Breakdown Card -->
+                        <div class="bg-white rounded-2xl p-6 shadow-xl" data-aos="fade-up">
+                            <h3 class="font-bold mb-4" style="color: var(--dark-green);">Payment Breakdown</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>Principal & Interest</span>
+                                    <span class="font-bold" id="principalInterest">$2,527</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Property Tax</span>
+                                    <span class="font-bold" id="monthlyTax">$417</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Home Insurance</span>
+                                    <span class="font-bold" id="monthlyInsurance">$100</span>
+                                </div>
+                                <div class="flex justify-between pt-3 border-t">
+                                    <span>Total Monthly</span>
+                                    <span class="font-bold gold-text" id="totalMonthly">$3,044</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart and Summary -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Payment Chart -->
+                        <div class="bg-white rounded-2xl p-6 shadow-xl" data-aos="fade-up">
+                            <h3 class="font-bold mb-4" style="color: var(--dark-green);">Payment Distribution</h3>
+                            <canvas id="paymentChart" height="200"></canvas>
+                        </div>
+                        
+                        <!-- Loan Summary -->
+                        <div class="bg-white rounded-2xl p-6 shadow-xl" data-aos="fade-up">
+                            <h3 class="font-bold mb-4" style="color: var(--dark-green);">Loan Summary</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>Loan Amount</span>
+                                    <span class="font-bold" id="loanAmount">$400,000</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Down Payment</span>
+                                    <span class="font-bold" id="downPaymentSummary">$100,000 (20%)</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Total Interest Paid</span>
+                                    <span class="font-bold" id="totalInterest">$463,353</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Total Cost</span>
+                                    <span class="font-bold" id="totalCost">$963,353</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Payoff Date</span>
+                                    <span class="font-bold" id="payoffDate">May 2054</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Amortization Schedule -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl" data-aos="fade-up">
+                        <h3 class="font-bold mb-4" style="color: var(--dark-green);">Amortization Schedule</h3>
+                        <div class="overflow-x-auto">
+                            <table class="amortization-table">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Beginning Balance</th>
+                                        <th>Principal Paid</th>
+                                        <th>Interest Paid</th>
+                                        <th>Ending Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="amortizationBody">
+                                    <!-- Filled by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Pre-qualification CTA -->
+                    <div class="mt-8 bg-gradient-to-r from-gold to-yellow-600 rounded-2xl p-8 text-white text-center" data-aos="fade-up">
+                        <h3 class="text-2xl font-bold mb-2">Ready to Get Pre-Qualified?</h3>
+                        <p class="mb-6 opacity-90">Take the next step toward homeownership with a free pre-qualification</p>
+                        <a href="contact.html" class="inline-block bg-white text-dark-green px-8 py-3 rounded-full font-semibold hover:shadow-xl transition">
+                            Get Pre-Qualified Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <!-- Same footer as index.html -->
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-home text-3xl gold-text"></i>
+                        <span class="font-bold text-2xl">Oakhurst<span class="gold-text">CA</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for real estate in Oakhurst, California.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white transition">Properties</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Investment Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt gold-text mt-1"></i>
+                            <span class="text-gray-400">40307 CA-41, Oakhurst, CA 93644</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span class="text-gray-400">(559) 555-0123</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span class="text-gray-400">info@oakhurstrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Oakhurst CA Real Estate. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/three-animations.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+            calculateMortgage();
+        });
+        
+        // Chart initialization
+        let paymentChart = null;
+        
+        // Calculator Functions
+        function updateCalculator() {
+            // Update displays
+            const price = parseFloat(document.getElementById('homePrice').value);
+            const downPayment = parseFloat(document.getElementById('downPayment').value);
+            const rate = parseFloat(document.getElementById('interestRate').value);
+            const term = parseFloat(document.getElementById('loanTerm').value);
+            const tax = parseFloat(document.getElementById('propertyTax').value);
+            const insurance = parseFloat(document.getElementById('homeInsurance').value);
+            
+            // Update number inputs
+            document.getElementById('homePriceInput').value = price;
+            document.getElementById('downPaymentInput').value = downPayment;
+            document.getElementById('interestRateInput').value = rate;
+            document.getElementById('propertyTaxInput').value = tax;
+            document.getElementById('homeInsuranceInput').value = insurance;
+            
+            // Update displays
+            document.getElementById('priceDisplay').textContent = formatCurrency(price);
+            
+            const downPercent = ((downPayment / price) * 100).toFixed(1);
+            document.getElementById('downPaymentDisplay').textContent = `${formatCurrency(downPayment)} (${downPercent}%)`;
+            document.getElementById('downPaymentPercent').value = downPercent;
+            
+            document.getElementById('rateDisplay').textContent = rate + '%';
+            document.getElementById('termDisplay').textContent = term + ' years';
+            document.getElementById('taxDisplay').textContent = formatCurrency(tax);
+            document.getElementById('insuranceDisplay').textContent = formatCurrency(insurance);
+            
+            document.getElementById('loanTermSelect').value = term;
+            
+            calculateMortgage();
+        }
+        
+        function syncRange() {
+            const price = parseFloat(document.getElementById('homePriceInput').value);
+            document.getElementById('homePrice').value = price;
+            updateCalculator();
+        }
+        
+        function syncDownPayment() {
+            const downPayment = parseFloat(document.getElementById('downPaymentInput').value);
+            document.getElementById('downPayment').value = downPayment;
+            updateCalculator();
+        }
+        
+        function updateDownPaymentFromPercent() {
+            const price = parseFloat(document.getElementById('homePrice').value);
+            const percent = parseFloat(document.getElementById('downPaymentPercent').value) / 100;
+            const downPayment = price * percent;
+            document.getElementById('downPayment').value = downPayment;
+            document.getElementById('downPaymentInput').value = downPayment;
+            updateCalculator();
+        }
+        
+        function syncRate() {
+            const rate = parseFloat(document.getElementById('interestRateInput').value);
+            document.getElementById('interestRate').value = rate;
+            updateCalculator();
+        }
+        
+        function syncTerm() {
+            const term = parseFloat(document.getElementById('loanTermSelect').value);
+            document.getElementById('loanTerm').value = term;
+            updateCalculator();
+        }
+        
+        function syncTax() {
+            const tax = parseFloat(document.getElementById('propertyTaxInput').value);
+            document.getElementById('propertyTax').value = tax;
+            updateCalculator();
+        }
+        
+        function syncInsurance() {
+            const insurance = parseFloat(document.getElementById('homeInsuranceInput').value);
+            document.getElementById('homeInsurance').value = insurance;
+            updateCalculator();
+        }
+        
+        function calculateMortgage() {
+            const price = parseFloat(document.getElementById('homePrice').value);
+            const downPayment = parseFloat(document.getElementById('downPayment').value);
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+            const term = parseFloat(document.getElementById('loanTerm').value) * 12;
+            const tax = parseFloat(document.getElementById('propertyTax').value) / 12;
+            const insurance = parseFloat(document.getElementById('homeInsurance').value) / 12;
+            
+            const loanAmount = price - downPayment;
+            
+            // Monthly payment formula
+            const monthlyPayment = loanAmount * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1);
+            
+            if (isFinite(monthlyPayment)) {
+                const totalMonthly = monthlyPayment + tax + insurance;
+                
+                // Update displays
+                document.getElementById('monthlyPayment').textContent = formatCurrency(monthlyPayment);
+                document.getElementById('principalInterest').textContent = formatCurrency(monthlyPayment);
+                document.getElementById('monthlyTax').textContent = formatCurrency(tax);
+                document.getElementById('monthlyInsurance').textContent = formatCurrency(insurance);
+                document.getElementById('totalMonthly').textContent = formatCurrency(totalMonthly);
+                
+                // Loan summary
+                document.getElementById('loanAmount').textContent = formatCurrency(loanAmount);
+                const downPercent = ((downPayment / price) * 100).toFixed(1);
+                document.getElementById('downPaymentSummary').textContent = `${formatCurrency(downPayment)} (${downPercent}%)`;
+                
+                const totalInterest = (monthlyPayment * term) - loanAmount;
+                document.getElementById('totalInterest').textContent = formatCurrency(totalInterest);
+                document.getElementById('totalCost').textContent = formatCurrency(price + totalInterest);
+                
+                const payoffDate = new Date();
+                payoffDate.setMonth(payoffDate.getMonth() + term);
+                document.getElementById('payoffDate').textContent = payoffDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                
+                // Update chart
+                updateChart(monthlyPayment, tax, insurance);
+                
+                // Update amortization table
+                generateAmortizationSchedule(loanAmount, rate, term, monthlyPayment);
+            }
+        }
+        
+        function updateChart(principal, tax, insurance) {
+            const ctx = document.getElementById('paymentChart').getContext('2d');
+            
+            if (paymentChart) {
+                paymentChart.destroy();
+            }
+            
+            paymentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Principal & Interest', 'Property Tax', 'Home Insurance'],
+                    datasets: [{
+                        data: [principal, tax, insurance],
+                        backgroundColor: ['#c6a15b', '#1a3b2e', '#2a5a45'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+        
+        function generateAmortizationSchedule(loanAmount, monthlyRate, totalPayments, monthlyPayment) {
+            let balance = loanAmount;
+            const tbody = document.getElementById('amortizationBody');
+            tbody.innerHTML = '';
+            
+            for (let year = 1; year <= 5 && year <= totalPayments / 12; year++) {
+                let yearlyPrincipal = 0;
+                let yearlyInterest = 0;
+                let beginningBalance = balance;
+                
+                for (let month = 1; month <= 12; month++) {
+                    const interestPayment = balance * monthlyRate;
+                    const principalPayment = monthlyPayment - interestPayment;
+                    
+                    yearlyInterest += interestPayment;
+                    yearlyPrincipal += principalPayment;
+                    balance -= principalPayment;
+                }
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${year}</td>
+                    <td>${formatCurrency(beginningBalance)}</td>
+                    <td>${formatCurrency(yearlyPrincipal)}</td>
+                    <td>${formatCurrency(yearlyInterest)}</td>
+                    <td>${formatCurrency(balance)}</td>
+                `;
+                
+                if (balance <= 0) break;
+            }
+        }
+        
+        function formatCurrency(value) {
+            return '$' + value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        
+        // Initialize calculator
+        calculateMortgage();
+        
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 p-4 rounded-lg shadow-xl z-50 animate-slideIn ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle'
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

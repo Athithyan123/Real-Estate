@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Blog - Oakhurst CA | Market Insights & Tips</title>
+    <meta name="description" content="Read the latest real estate news, market trends, home buying tips, and investment advice for Oakhurst, California.">
+    
+    <!-- Same head content -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        :root {
+            --dark-green: #1a3b2e;
+            --gold: #c6a15b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        /* Blog Card */
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .blog-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .blog-image {
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .blog-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .blog-meta i {
+            color: var(--gold);
+            margin-right: 5px;
+        }
+        
+        .blog-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            color: var(--dark-green);
+        }
+        
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            color: white;
+        }
+        
+        .featured-post .blog-content {
+            padding: 40px;
+        }
+        
+        .featured-post .blog-meta,
+        .featured-post .blog-meta i {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .featured-post .blog-title {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .featured-post .blog-excerpt {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .featured-post .read-more {
+            color: white;
+            background: var(--gold);
+            padding: 12px 30px;
+            border-radius: 30px;
+        }
+        
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        .widget-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+            color: var(--dark-green);
+        }
+        
+        .category-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .category-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .category-list a {
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            transition: color 0.3s ease;
+        }
+        
+        .category-list a:hover {
+            color: var(--gold);
+        }
+        
+        .recent-post {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .recent-post img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        .recent-post h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .recent-post h4 a {
+            color: var(--dark-green);
+            transition: color 0.3s ease;
+        }
+        
+        .recent-post h4 a:hover {
+            color: var(--gold);
+        }
+        
+        .recent-post .date {
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border-radius: 30px;
+            color: #666;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background: var(--gold);
+            color: white;
+        }
+        
+        /* Newsletter Widget */
+        .newsletter-widget {
+            background: linear-gradient(135deg, var(--gold) 0%, #b58f4a 100%);
+            color: white;
+        }
+        
+        .newsletter-widget .widget-title {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+        
+        .newsletter-widget input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-widget button {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-widget button:hover {
+            background: #2a5a45;
+            transform: scale(1.02);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .page-item {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            color: var(--dark-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .page-item:hover,
+        .page-item.active {
+            background: var(--gold);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Sticky Header -->
+    <header class="sticky-header bg-white/90 backdrop-blur-md shadow-lg" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-home text-3xl" style="color: var(--gold);"></i>
+                    <span class="font-bold text-2xl" style="color: var(--dark-green);">Oakhurst<span class="gold-text">CA</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Home</a>
+                    <a href="properties.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Properties</a>
+                    <a href="about.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">About</a>
+                    <a href="services.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Services</a>
+                    <a href="blog.html" class="nav-link font-medium gold-text border-b-2 border-gold pb-1">Blog</a>
+                    <a href="contact.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Contact</a>
+                </div>
+                
+                <a href="contact.html#consultation" class="hidden md:block btn-gold px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition">
+                    Schedule Consultation
+                </a>
+                
+                <button class="md:hidden text-2xl" id="menu-btn" style="color: var(--dark-green);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu hidden md:hidden mt-4 bg-white rounded-lg shadow-xl p-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Home</a>
+                    <a href="properties.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Properties</a>
+                    <a href="about.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">About</a>
+                    <a href="services.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Services</a>
+                    <a href="blog.html" class="py-2 px-4 bg-gold/10 text-gold rounded transition">Blog</a>
+                    <a href="contact.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Contact</a>
+                    <a href="contact.html#consultation" class="btn-gold text-center py-2 rounded-full">Schedule Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-20 overflow-hidden" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-gold rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Real Estate Blog</h1>
+                <p class="text-xl text-white/90 max-w-2xl">Insights, tips, and news about the Oakhurst real estate market</p>
+                
+                <div class="flex items-center space-x-2 text-white/80 mt-6">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <i class="fas fa-chevron-right text-sm"></i>
+                    <span class="text-white">Blog</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <!-- Search Bar -->
+                    <div class="mb-8" data-aos="fade-up">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="Search articles..." 
+                                   class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-full focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                        </div>
+                    </div>
+                    
+                    <!-- Featured Post -->
+                    <div class="featured-post mb-8" data-aos="fade-up">
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <div class="blog-image h-64 md:h-auto">
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Featured Post" 
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> March 15, 2024</span>
+                                    <span><i class="far fa-user"></i> Sarah Johnson</span>
+                                </div>
+                                <h2 class="blog-title">2024 Oakhurst Real Estate Market Outlook</h2>
+                                <p class="blog-excerpt">Discover the latest trends and predictions for the Oakhurst real estate market in 2024. Learn about pricing trends, inventory levels, and investment opportunities.</p>
+                                <a href="blog-post.html?id=1" class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Blog Post 1 -->
+                        <div class="blog-card" data-aos="fade-up">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="First Time Home Buyer">
+                                <span class="blog-category">Buying Tips</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> March 10, 2024</span>
+                                    <span><i class="far fa-user"></i> Michael Chen</span>
+                                </div>
+                                <h3 class="blog-title">First-Time Home Buyer's Guide to Oakhurst</h3>
+                                <p class="blog-excerpt">Essential tips and advice for first-time home buyers in Oakhurst. Learn about financing, neighborhoods, and the buying process.</p>
+                                <a href="blog-post.html?id=2" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 2 -->
+                        <div class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Home Staging Tips">
+                                <span class="blog-category">Selling Tips</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> March 5, 2024</span>
+                                    <span><i class="far fa-user"></i> Emily Rodriguez</span>
+                                </div>
+                                <h3 class="blog-title">10 Home Staging Tips That Actually Work</h3>
+                                <p class="blog-excerpt">Learn how to stage your home to sell faster and for more money. Professional tips from our top listing agent.</p>
+                                <a href="blog-post.html?id=3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 3 -->
+                        <div class="blog-card" data-aos="fade-up">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Investment Properties">
+                                <span class="blog-category">Investment</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> February 28, 2024</span>
+                                    <span><i class="far fa-user"></i> David Thompson</span>
+                                </div>
+                                <h3 class="blog-title">Best Investment Properties in Oakhurst</h3>
+                                <p class="blog-excerpt">Discover the top investment opportunities in Oakhurst. Analysis of rental yields, appreciation potential, and market trends.</p>
+                                <a href="blog-post.html?id=4" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 4 -->
+                        <div class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Mortgage Rates">
+                                <span class="blog-category">Finance</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> February 20, 2024</span>
+                                    <span><i class="far fa-user"></i> Sarah Johnson</span>
+                                </div>
+                                <h3 class="blog-title">Understanding Today's Mortgage Rates</h3>
+                                <p class="blog-excerpt">A comprehensive guide to current mortgage rates, how they affect your buying power, and tips for getting the best rate.</p>
+                                <a href="blog-post.html?id=5" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 5 -->
+                        <div class="blog-card" data-aos="fade-up">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Neighborhood Guide">
+                                <span class="blog-category">Local Guide</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> February 15, 2024</span>
+                                    <span><i class="far fa-user"></i> Michael Chen</span>
+                                </div>
+                                <h3 class="blog-title">Oakhurst Neighborhood Guide 2024</h3>
+                                <p class="blog-excerpt">Explore the best neighborhoods in Oakhurst. Compare schools, amenities, home prices, and community vibes.</p>
+                                <a href="blog-post.html?id=6" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Post 6 -->
+                        <div class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="blog-image relative">
+                                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Home Renovation">
+                                <span class="blog-category">Home Improvement</span>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span><i class="far fa-calendar"></i> February 10, 2024</span>
+                                    <span><i class="far fa-user"></i> Emily Rodriguez</span>
+                                </div>
+                                <h3 class="blog-title">Renovations That Add the Most Value</h3>
+                                <p class="blog-excerpt">Which home improvements give you the best return on investment? Learn about high-ROI renovations for Oakhurst homes.</p>
+                                <a href="blog-post.html?id=7" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <span class="page-item active">1</span>
+                        <span class="page-item">2</span>
+                        <span class="page-item">3</span>
+                        <span class="page-item">4</span>
+                        <span class="page-item">5</span>
+                        <span class="page-item">...</span>
+                        <span class="page-item">10</span>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Categories Widget -->
+                    <div class="sidebar-widget" data-aos="fade-up">
+                        <h3 class="widget-title">Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#">Buying Tips <span>(12)</span></a></li>
+                            <li><a href="#">Selling Tips <span>(8)</span></a></li>
+                            <li><a href="#">Market Updates <span>(15)</span></a></li>
+                            <li><a href="#">Investment <span>(6)</span></a></li>
+                            <li><a href="#">Finance <span>(9)</span></a></li>
+                            <li><a href="#">Local Guide <span>(11)</span></a></li>
+                            <li><a href="#">Home Improvement <span>(7)</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Recent Posts Widget -->
+                    <div class="sidebar-widget" data-aos="fade-up">
+                        <h3 class="widget-title">Recent Posts</h3>
+                        <div class="recent-post">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Post">
+                            <div>
+                                <h4><a href="#">2024 Market Outlook</a></h4>
+                                <div class="date">March 15, 2024</div>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Post">
+                            <div>
+                                <h4><a href="#">First-Time Buyer Guide</a></h4>
+                                <div class="date">March 10, 2024</div>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Post">
+                            <div>
+                                <h4><a href="#">Home Staging Tips</a></h4>
+                                <div class="date">March 5, 2024</div>
+                            </div>
+                        </div>
+                        <div class="recent-post">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Post">
+                            <div>
+                                <h4><a href="#">Investment Properties</a></h4>
+                                <div class="date">February 28, 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tags Widget -->
+                    <div class="sidebar-widget" data-aos="fade-up">
+                        <h3 class="widget-title">Popular Tags</h3>
+                        <div class="tag-cloud">
+                            <a href="#" class="tag">Real Estate</a>
+                            <a href="#" class="tag">Oakhurst</a>
+                            <a href="#" class="tag">Home Buying</a>
+                            <a href="#" class="tag">Mortgage</a>
+                            <a href="#" class="tag">Investment</a>
+                            <a href="#" class="tag">Market Trends</a>
+                            <a href="#" class="tag">First Time Buyer</a>
+                            <a href="#" class="tag">Home Selling</a>
+                            <a href="#" class="tag">Property Value</a>
+                            <a href="#" class="tag">Renovation</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget newsletter-widget" data-aos="fade-up">
+                        <h3 class="widget-title">Newsletter</h3>
+                        <p class="text-white/90 mb-4">Subscribe to get the latest real estate news and tips</p>
+                        <form onsubmit="event.preventDefault(); subscribeNewsletter()">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Follow Us Widget -->
+                    <div class="sidebar-widget" data-aos="fade-up">
+                        <h3 class="widget-title">Follow Us</h3>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <!-- Same footer as index.html -->
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-home text-3xl gold-text"></i>
+                        <span class="font-bold text-2xl">Oakhurst<span class="gold-text">CA</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for real estate in Oakhurst, California.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white transition">Properties</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Investment Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt gold-text mt-1"></i>
+                            <span class="text-gray-400">40307 CA-41, Oakhurst, CA 93644</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span class="text-gray-400">(559) 555-0123</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span class="text-gray-400">info@oakhurstrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Oakhurst CA Real Estate. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/three-animations.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+        });
+        
+        // Newsletter Subscription
+        function subscribeNewsletter() {
+            const email = document.querySelector('.newsletter-widget input').value;
+            if (email) {
+                showNotification('Successfully subscribed to newsletter!', 'success');
+                document.querySelector('.newsletter-widget input').value = '';
+            } else {
+                showNotification('Please enter your email', 'error');
+            }
+        }
+        
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 p-4 rounded-lg shadow-xl z-50 animate-slideIn ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle'
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

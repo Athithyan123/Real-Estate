@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties for Sale in Oakhurst, CA | Oakhurst Real Estate</title>
+    <meta name="description" content="Browse luxury homes, condos, and investment properties in Oakhurst, California. Find your dream home with our expert real estate agents.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for 3D animations -->
+    
+    
+    <!-- GSAP for advanced animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        :root {
+            --dark-green: #1a3b2e;
+            --gold: #c6a15b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        /* Property Card Animations */
+        .property-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .property-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        
+        .property-card img {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .property-card:hover img {
+            transform: scale(1.15);
+        }
+        
+        .property-overlay {
+            position: absolute;
+            bottom: -100px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26,59,46,0.95), transparent);
+            padding: 30px 20px;
+            transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+        
+        .property-card:hover .property-overlay {
+            bottom: 0;
+        }
+        
+        /* Filter Section Animation */
+        .filter-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(198,161,91,0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Gold text */
+        .gold-text {
+            color: var(--gold);
+        }
+        
+        /* Dark Green Background */
+        .dark-green-bg {
+            background-color: var(--dark-green);
+        }
+        
+        /* Custom Button */
+        .btn-gold {
+            background-color: var(--gold);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-gold:hover {
+            background-color: #b58f4a;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(198,161,91,0.4);
+        }
+        
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-gold:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* 3D Tilt Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.3s ease;
+        }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--gold);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Price Badge */
+        .price-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--dark-green);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        /* Filter Tags */
+        .filter-tag {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(198,161,91,0.3);
+        }
+        
+        /* Pagination */
+        .pagination-item {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: white;
+            color: var(--dark-green);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pagination-item:hover, .pagination-item.active {
+            background: var(--gold);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* No Results Animation */
+        .no-results {
+            animation: fadeInScale 0.5s ease-out;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Sticky Header -->
+    <header class="sticky-header bg-white/90 backdrop-blur-md shadow-lg" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-home text-3xl" style="color: var(--gold);"></i>
+                    <span class="font-bold text-2xl" style="color: var(--dark-green);">Oakhurst<span class="gold-text">CA</span></span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Home</a>
+                    <a href="properties.html" class="nav-link font-medium gold-text border-b-2 border-gold pb-1">Properties</a>
+                    <a href="about.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">About</a>
+                    <a href="services.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Services</a>
+                    <a href="blog.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Blog</a>
+                    <a href="contact.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <a href="contact.html#consultation" class="hidden md:block btn-gold px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition">
+                    Schedule Consultation
+                </a>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl" id="menu-btn" style="color: var(--dark-green);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden md:hidden mt-4 bg-white rounded-lg shadow-xl p-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Home</a>
+                    <a href="properties.html" class="py-2 px-4 bg-gold/10 text-gold rounded transition">Properties</a>
+                    <a href="about.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">About</a>
+                    <a href="services.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Services</a>
+                    <a href="blog.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Blog</a>
+                    <a href="contact.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Contact</a>
+                    <a href="contact.html#consultation" class="btn-gold text-center py-2 rounded-full">Schedule Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-20 overflow-hidden" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <!-- 3D Floating Elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-gold rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Available Properties</h1>
+                <p class="text-xl text-white/90 max-w-2xl">Discover your dream home in Oakhurst's most desirable neighborhoods</p>
+                
+                <!-- Breadcrumb -->
+                <div class="flex items-center space-x-2 text-white/80 mt-6">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <i class="fas fa-chevron-right text-sm"></i>
+                    <span class="text-white">Properties</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Filter Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="filter-section rounded-3xl shadow-2xl p-8 -mt-24 relative z-20" data-aos="fade-up">
+                <h2 class="text-2xl font-bold mb-6 text-center" style="color: var(--dark-green);">Find Your Perfect Property</h2>
+                
+                <!-- Search Bar -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="propertySearch" placeholder="Search by location, address, or keyword..." 
+                               class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-full focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                    </div>
+                </div>
+                
+                <!-- Filter Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <select id="propertyType" class="p-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                        <option value="">Property Type</option>
+                        <option value="house">House</option>
+                        <option value="condo">Condo</option>
+                        <option value="townhouse">Townhouse</option>
+                        <option value="land">Land</option>
+                        <option value="commercial">Commercial</option>
+                    </select>
+                    
+                    <select id="bedrooms" class="p-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                        <option value="">Bedrooms</option>
+                        <option value="1">1+ Bed</option>
+                        <option value="2">2+ Beds</option>
+                        <option value="3">3+ Beds</option>
+                        <option value="4">4+ Beds</option>
+                        <option value="5">5+ Beds</option>
+                    </select>
+                    
+                    <select id="bathrooms" class="p-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                        <option value="">Bathrooms</option>
+                        <option value="1">1+ Bath</option>
+                        <option value="2">2+ Baths</option>
+                        <option value="3">3+ Baths</option>
+                        <option value="4">4+ Baths</option>
+                    </select>
+                    
+                    <select id="priceRange" class="p-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition">
+                        <option value="">Price Range</option>
+                        <option value="0-300000">$0 - $300,000</option>
+                        <option value="300000-500000">$300,000 - $500,000</option>
+                        <option value="500000-750000">$500,000 - $750,000</option>
+                        <option value="750000-1000000">$750,000 - $1,000,000</option>
+                        <option value="1000000-9999999">$1,000,000+</option>
+                    </select>
+                </div>
+                
+                <!-- Quick Filter Tags -->
+                <div class="flex flex-wrap gap-3 justify-center mb-6">
+                    <span class="filter-tag" onclick="filterByStatus('for-sale')">For Sale</span>
+                    <span class="filter-tag" onclick="filterByStatus('for-rent')">For Rent</span>
+                    <span class="filter-tag" onclick="filterByStatus('new-construction')">New Construction</span>
+                    <span class="filter-tag" onclick="filterByStatus('open-house')">Open House</span>
+                    <span class="filter-tag" onclick="filterByStatus('reduced')">Price Reduced</span>
+                    <span class="filter-tag" onclick="filterByStatus('featured')">Featured</span>
+                </div>
+                
+                <!-- Active Filters -->
+                <div id="activeFilters" class="flex flex-wrap gap-2 mt-4 hidden">
+                    <span class="text-sm text-gray-600 mr-2">Active Filters:</span>
+                </div>
+                
+                <!-- Search Button -->
+                <div class="text-center mt-8">
+                    <button onclick="searchProperties()" class="btn-gold px-12 py-4 rounded-full text-lg font-semibold hover:shadow-xl transition inline-flex items-center space-x-2">
+                        <i class="fas fa-search"></i>
+                        <span>Search Properties</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Grid Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <!-- Results Count -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <span class="text-2xl font-bold" style="color: var(--dark-green);" id="propertyCount">24</span>
+                    <span class="text-gray-600 ml-2">properties found</span>
+                </div>
+                
+                <!-- Sort Options -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">Sort by:</span>
+                    <select id="sortBy" class="p-2 border border-gray-200 rounded-lg focus:border-gold outline-none" onchange="sortProperties()">
+                        <option value="newest">Newest</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="beds">Bedrooms</option>
+                        <option value="sqft">Square Feet</option>
+                    </select>
+                    
+                    <!-- View Toggle -->
+                    <div class="flex border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="p-3 bg-gold text-white" onclick="setView('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="p-3 hover:bg-gray-100 transition" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Properties Grid -->
+            <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property Card 1 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Luxury Home" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$750,000</div>
+                        <div class="status-badge">
+                            <i class="fas fa-tag mr-1"></i> For Sale
+                        </div>
+                        
+                        <!-- Overlay with quick actions -->
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(1)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(1)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(1)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">123 Oak Street</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                Available
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 2,500 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex -space-x-2">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-8 h-8 rounded-full border-2 border-white">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-8 h-8 rounded-full border-2 border-white">
+                                <span class="w-8 h-8 bg-gray-200 rounded-full border-2 border-white flex items-center justify-center text-xs font-bold">+3</span>
+                            </div>
+                            <a href="property-details.html?id=1" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 2 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Modern Villa" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$895,000</div>
+                        <div class="status-badge" style="background: #2563eb;">
+                            <i class="fas fa-key mr-1"></i> New Listing
+                        </div>
+                        
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(2)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(2)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(2)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">456 Pine Avenue</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                New
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 5 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 4 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 3,200 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-calendar-alt gold-text"></i>
+                                <span class="text-sm text-gray-600">Listed 2 days ago</span>
+                            </div>
+                            <a href="property-details.html?id=2" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 3 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Mountain View" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$625,000</div>
+                        <div class="status-badge" style="background: #dc2626;">
+                            <i class="fas fa-fire mr-1"></i> Hot Deal
+                        </div>
+                        
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(3)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(3)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(3)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">789 Mountain Road</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                Reduced
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 3 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 1,800 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-sm line-through text-gray-400">$675,000</span>
+                                <span class="text-green-600 font-bold ml-2">-$50k</span>
+                            </div>
+                            <a href="property-details.html?id=3" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 4 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Lake House" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$1,250,000</div>
+                        <div class="status-badge" style="background: #7e22ce;">
+                            <i class="fas fa-star mr-1"></i> Featured
+                        </div>
+                        
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(4)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(4)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(4)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">321 Lakeview Drive</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                Luxury
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 6 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 5 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 4,500 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-water gold-text"></i>
+                                <span class="text-sm text-gray-600">Lakefront</span>
+                            </div>
+                            <a href="property-details.html?id=4" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 5 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Modern Condo" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$425,000</div>
+                        <div class="status-badge" style="background: #059669;">
+                            <i class="fas fa-hand-holding-usd mr-1"></i> For Rent
+                        </div>
+                        
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(5)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(5)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(5)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">555 Cedar Court</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                Available
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 2 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 2 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 1,200 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600"><i class="fas fa-couch gold-text mr-1"></i> Furnished</span>
+                            <a href="property-details.html?id=5" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property Card 6 -->
+                <div class="property-card bg-white rounded-2xl shadow-xl group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative h-72 overflow-hidden rounded-t-2xl">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH_XAxejoo5s5TbZhIUhpbzlt_AfluYCLRZA&s" 
+                             alt="Ranch Style" 
+                             class="w-full h-full object-cover">
+                        <div class="price-badge">$525,000</div>
+                        <div class="status-badge">
+                            <i class="fas fa-clock mr-1"></i> Pending
+                        </div>
+                        
+                        <div class="property-overlay">
+                            <div class="flex justify-center space-x-4">
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="addToFavorites(6)">
+                                    <i class="far fa-heart text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="quickView(6)">
+                                    <i class="far fa-eye text-white text-xl"></i>
+                                </button>
+                                <button class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-gold transition" onclick="shareProperty(6)">
+                                    <i class="fas fa-share-alt text-white text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold" style="color: var(--dark-green);">987 Ranch Road</h3>
+                                <p class="text-gray-500"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                            </div>
+                            <div class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                Pending
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between text-gray-600 mb-4 pb-4 border-b">
+                            <span><i class="fas fa-bed gold-text mr-1"></i> 4 Beds</span>
+                            <span><i class="fas fa-bath gold-text mr-1"></i> 3 Baths</span>
+                            <span><i class="fas fa-ruler-combined gold-text mr-1"></i> 2,800 sqft</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-600"><i class="fas fa-tree gold-text mr-1"></i> 2 Acres</span>
+                            <a href="property-details.html?id=6" class="text-gold font-semibold hover:underline flex items-center">
+                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- No Results Message (Hidden by default) -->
+            <div id="noResults" class="no-results hidden text-center py-16">
+                <div class="text-8xl mb-4">🏠</div>
+                <h3 class="text-2xl font-bold mb-2" style="color: var(--dark-green);">No Properties Found</h3>
+                <p class="text-gray-600 mb-6">Try adjusting your filters or search criteria</p>
+                <button onclick="clearFilters()" class="btn-gold px-8 py-3 rounded-full font-semibold">
+                    Clear All Filters
+                </button>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12">
+                <div class="flex items-center space-x-3">
+                    <button class="pagination-item">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="pagination-item active">1</span>
+                    <span class="pagination-item">2</span>
+                    <span class="pagination-item">3</span>
+                    <span class="pagination-item">4</span>
+                    <span class="pagination-item">5</span>
+                    <span class="pagination-item">...</span>
+                    <span class="pagination-item">10</span>
+                    <button class="pagination-item">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Save Search Section -->
+    <section class="py-16 bg-gradient-to-r from-dark-green to-green-800" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center text-white">
+                <i class="fas fa-bell text-5xl mb-4 gold-text"></i>
+                <h2 class="text-3xl font-bold mb-4">Don't Miss New Properties</h2>
+                <p class="text-white/90 mb-8">Save your search and get notified when new properties match your criteria</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4" onsubmit="event.preventDefault(); saveSearch()">
+                    <input type="email" placeholder="Enter your email" 
+                           class="flex-1 px-6 py-4 rounded-full text-gray-900 focus:outline-none focus:ring-4 focus:ring-gold/30">
+                    <button type="submit" class="btn-gold px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl transition whitespace-nowrap">
+                        <i class="fas fa-save mr-2"></i>
+                        Save This Search
+                    </button>
+                </form>
+                
+                <p class="text-sm text-white/70 mt-4">
+                    <i class="fas fa-shield-alt mr-1"></i>
+                    We respect your privacy. Unsubscribe at any time.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-home text-3xl gold-text"></i>
+                        <span class="font-bold text-2xl">Oakhurst<span class="gold-text">CA</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for real estate in Oakhurst, California. Professional, transparent, and dedicated to your success.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Properties</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Services</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Our Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Investment Advice</a></li>
+                        <li><a href="mortgage-calculator.html" class="text-gray-400 hover:text-white transition">Mortgage Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt gold-text mt-1"></i>
+                            <span class="text-gray-400">40307 CA-41, Oakhurst, CA 93644</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span class="text-gray-400">(559) 555-0123</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span class="text-gray-400">info@oakhurstrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Oakhurst CA Real Estate. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center">
+        <div class="bg-white rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold" style="color: var(--dark-green);">Property Details</h2>
+                    <button onclick="closeQuickView()" class="text-4xl">&times;</button>
+                </div>
+                <div id="quickViewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/three-animations.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+        });
+        
+        // Property Filtering Functions
+        let activeFilters = {
+            type: '',
+            bedrooms: '',
+            bathrooms: '',
+            priceRange: '',
+            status: '',
+            search: ''
+        };
+        
+        function filterByStatus(status) {
+            activeFilters.status = status;
+            updateActiveFilters();
+            searchProperties();
+            
+            // Update active tag styling
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.classList.remove('active');
+                if (tag.textContent.toLowerCase().includes(status)) {
+                    tag.classList.add('active');
+                }
+            });
+        }
+        
+        function searchProperties() {
+            // Get all filter values
+            activeFilters.type = document.getElementById('propertyType').value;
+            activeFilters.bedrooms = document.getElementById('bedrooms').value;
+            activeFilters.bathrooms = document.getElementById('bathrooms').value;
+            activeFilters.priceRange = document.getElementById('priceRange').value;
+            activeFilters.search = document.getElementById('propertySearch').value;
+            
+            updateActiveFilters();
+            
+            // Show loading
+            document.getElementById('propertyGrid').classList.add('opacity-50');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Here you would normally filter properties
+                document.getElementById('propertyGrid').classList.remove('opacity-50');
+                
+                // Show notification
+                showNotification('Properties filtered successfully!', 'success');
+            }, 500);
+        }
+        
+        function updateActiveFilters() {
+            const container = document.getElementById('activeFilters');
+            container.innerHTML = '<span class="text-sm text-gray-600 mr-2">Active Filters:</span>';
+            
+            Object.entries(activeFilters).forEach(([key, value]) => {
+                if (value) {
+                    const tag = document.createElement('span');
+                    tag.className = 'bg-gold/20 text-gold px-3 py-1 rounded-full text-sm flex items-center';
+                    tag.innerHTML = `${key}: ${value} <i class="fas fa-times ml-2 cursor-pointer" onclick="removeFilter('${key}')"></i>`;
+                    container.appendChild(tag);
+                }
+            });
+            
+            container.classList.remove('hidden');
+        }
+        
+        function removeFilter(key) {
+            activeFilters[key] = '';
+            
+            // Reset corresponding input
+            if (key === 'search') document.getElementById('propertySearch').value = '';
+            if (key === 'type') document.getElementById('propertyType').value = '';
+            if (key === 'bedrooms') document.getElementById('bedrooms').value = '';
+            if (key === 'bathrooms') document.getElementById('bathrooms').value = '';
+            if (key === 'priceRange') document.getElementById('priceRange').value = '';
+            
+            searchProperties();
+        }
+        
+        function clearFilters() {
+            activeFilters = {
+                type: '',
+                bedrooms: '',
+                bathrooms: '',
+                priceRange: '',
+                status: '',
+                search: ''
+            };
+            
+            // Reset all inputs
+            document.getElementById('propertySearch').value = '';
+            document.getElementById('propertyType').value = '';
+            document.getElementById('bedrooms').value = '';
+            document.getElementById('bathrooms').value = '';
+            document.getElementById('priceRange').value = '';
+            
+            document.querySelectorAll('.filter-tag').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            
+            document.getElementById('activeFilters').classList.add('hidden');
+            document.getElementById('noResults').classList.add('hidden');
+            document.getElementById('propertyGrid').classList.remove('hidden');
+            
+            showNotification('All filters cleared', 'info');
+        }
+        
+        function sortProperties() {
+            const sortBy = document.getElementById('sortBy').value;
+            showNotification(`Sorting by: ${sortBy}`, 'info');
+            // Implement sorting logic here
+        }
+        
+        let currentView = 'grid';
+        
+        function setView(view) {
+            currentView = view;
+            const grid = document.getElementById('propertyGrid');
+            
+            if (view === 'grid') {
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8';
+                document.querySelector('[onclick="setView(\'grid\')"]').className = 'p-3 bg-gold text-white';
+                document.querySelector('[onclick="setView(\'list\')"]').className = 'p-3 hover:bg-gray-100 transition';
+            } else {
+                grid.className = 'grid grid-cols-1 gap-6';
+                document.querySelector('[onclick="setView(\'list\')"]').className = 'p-3 bg-gold text-white';
+                document.querySelector('[onclick="setView(\'grid\')"]').className = 'p-3 hover:bg-gray-100 transition';
+            }
+        }
+        
+        // Favorites
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        
+        function addToFavorites(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(fav => fav !== id);
+                showNotification('Removed from favorites', 'info');
+            } else {
+                favorites.push(id);
+                showNotification('Added to favorites!', 'success');
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+        
+        // Quick View
+        function quickView(id) {
+            document.getElementById('quickViewModal').classList.remove('hidden');
+            document.getElementById('quickViewModal').classList.add('flex');
+            
+            // Load property details (simulated)
+            document.getElementById('quickViewContent').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-xl">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">123 Oak Street</h3>
+                        <p class="text-gray-600 mb-4"><i class="fas fa-map-marker-alt gold-text mr-1"></i> Oakhurst, CA</p>
+                        <div class="text-3xl font-bold gold-text mb-4">$750,000</div>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center p-3 bg-gray-100 rounded-lg">
+                                <i class="fas fa-bed text-xl gold-text"></i>
+                                <div class="font-bold">4</div>
+                                <div class="text-sm">Beds</div>
+                            </div>
+                            <div class="text-center p-3 bg-gray-100 rounded-lg">
+                                <i class="fas fa-bath text-xl gold-text"></i>
+                                <div class="font-bold">3</div>
+                                <div class="text-sm">Baths</div>
+                            </div>
+                            <div class="text-center p-3 bg-gray-100 rounded-lg">
+                                <i class="fas fa-ruler-combined text-xl gold-text"></i>
+                                <div class="font-bold">2,500</div>
+                                <div class="text-sm">Sq Ft</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6">Beautiful family home in desirable neighborhood. Features include updated kitchen, hardwood floors, large backyard, and mountain views.</p>
+                        <a href="property-details.html?id=${id}" class="btn-gold w-full py-3 rounded-lg text-center block">View Full Details</a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+            document.getElementById('quickViewModal').classList.remove('flex');
+        }
+        
+        // Share Property
+        function shareProperty(id) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this property!',
+                    text: 'Amazing property in Oakhurst, CA',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showNotification('Link copied to clipboard!', 'success');
+            }
+        }
+        
+        // Save Search
+        function saveSearch() {
+            const email = document.querySelector('[placeholder="Enter your email"]').value;
+            if (email) {
+                showNotification('Search saved! You will be notified of new matches.', 'success');
+            } else {
+                showNotification('Please enter your email', 'error');
+            }
+        }
+        
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 p-4 rounded-lg shadow-xl z-50 animate-slideIn ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle'
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Close modal on outside click
+        document.getElementById('quickViewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeQuickView();
+            }
+        });
+    </script>
+</body>
+</html>

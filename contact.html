@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Oakhurst Real Estate | Schedule Consultation</title>
+    <meta name="description" content="Contact Oakhurst CA Real Estate. Schedule a free consultation, visit our office, or get in touch with our expert agents.">
+    
+    <!-- Same head content -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #faf9f8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        :root {
+            --dark-green: #1a3b2e;
+            --gold: #c6a15b;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+        
+        /* Contact Info Card */
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+        
+        .info-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(198,161,91,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover .info-icon {
+            background: var(--gold);
+            color: white;
+            transform: rotate(360deg);
+        }
+        
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(198,161,91,0.1);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-green);
+        }
+        
+        /* Map Container */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        
+        /* Office Hours */
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-list .day {
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+        
+        .hours-list .time {
+            color: #666;
+        }
+        
+        /* Social Links */
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-green);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Background Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loader" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Sticky Header -->
+    <header class="sticky-header bg-white/90 backdrop-blur-md shadow-lg" id="header">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-home text-3xl" style="color: var(--gold);"></i>
+                    <span class="font-bold text-2xl" style="color: var(--dark-green);">Oakhurst<span class="gold-text">CA</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Home</a>
+                    <a href="properties.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Properties</a>
+                    <a href="about.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">About</a>
+                    <a href="services.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Services</a>
+                    <a href="blog.html" class="nav-link font-medium hover:gold-text transition" style="color: var(--dark-green);">Blog</a>
+                    <a href="contact.html" class="nav-link font-medium gold-text border-b-2 border-gold pb-1">Contact</a>
+                </div>
+                
+                <a href="contact.html#consultation" class="hidden md:block btn-gold px-6 py-2 rounded-full font-semibold shadow-lg hover:shadow-xl transition">
+                    Schedule Consultation
+                </a>
+                
+                <button class="md:hidden text-2xl" id="menu-btn" style="color: var(--dark-green);">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-menu hidden md:hidden mt-4 bg-white rounded-lg shadow-xl p-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Home</a>
+                    <a href="properties.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Properties</a>
+                    <a href="about.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">About</a>
+                    <a href="services.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Services</a>
+                    <a href="blog.html" class="py-2 px-4 hover:bg-gray-100 rounded transition">Blog</a>
+                    <a href="contact.html" class="py-2 px-4 bg-gold/10 text-gold rounded transition">Contact</a>
+                    <a href="contact.html#consultation" class="btn-gold text-center py-2 rounded-full">Schedule Consultation</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="relative pt-32 pb-20 overflow-hidden" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-gold rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Contact Us</h1>
+                <p class="text-xl text-white/90 max-w-2xl">Get in touch with our team for a free consultation</p>
+                
+                <div class="flex items-center space-x-2 text-white/80 mt-6">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <i class="fas fa-chevron-right text-sm"></i>
+                    <span class="text-white">Contact</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Address -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--dark-green);">Visit Us</h3>
+                    <p class="text-gray-600">40307 CA-41<br>Oakhurst, CA 93644</p>
+                </div>
+                
+                <!-- Phone -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--dark-green);">Call Us</h3>
+                    <p class="text-gray-600">(559) 555-0123<br>Mon-Fri, 9am-6pm</p>
+                </div>
+                
+                <!-- Email -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--dark-green);">Email Us</h3>
+                    <p class="text-gray-600">info@oakhurstrealestate.com<br>24/7 Support</p>
+                </div>
+                
+                <!-- Chat -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="info-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--dark-green);">Live Chat</h3>
+                    <p class="text-gray-600">Chat with an agent<br>Mon-Fri, 9am-6pm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="py-16 bg-gray-50" id="consultation">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl shadow-2xl p-8" data-aos="fade-right">
+                    <h2 class="text-3xl font-bold mb-2" style="color: var(--dark-green);">Send Us a Message</h2>
+                    <p class="text-gray-600 mb-8">Fill out the form below and we'll get back to you within 24 hours.</p>
+                    
+                    <form id="contactForm" onsubmit="event.preventDefault(); submitContactForm()">
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="successMessage" class="success-message hidden">
+                            <i class="fas fa-check-circle text-2xl"></i>
+                            <div>
+                                <h4 class="font-bold">Thank You!</h4>
+                                <p>Your message has been sent. We'll contact you soon.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone *</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <select class="form-control" id="subject">
+                                                                <option>General Inquiry</option>
+                                <option>Buying a Home</option>
+                                <option>Selling a Home</option>
+                                <option>Property Valuation</option>
+                                <option>Investment Consultation</option>
+                                <option>Schedule a Consultation</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-gold" id="consent" required>
+                                <span class="ml-2 text-gray-600">I agree to the <a href="#" class="gold-text hover:underline">Privacy Policy</a> and consent to being contacted</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-gold w-full py-4 rounded-xl text-lg font-semibold hover:shadow-xl transition flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map & Additional Info -->
+                <div class="space-y-6" data-aos="fade-left">
+                    <!-- Google Map -->
+                    <div class="map-container h-80">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.5487629384727!2d-119.65993868471217!3d37.32824517984555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8096f8b8b8b8b8b%3A0x8b8b8b8b8b8b8b8b!2s40307%20CA-41%2C%20Oakhurst%2C%20CA%2093644!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    
+                    <!-- Office Hours Card -->
+                    <div class="bg-white rounded-3xl shadow-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--dark-green);">Office Hours</h3>
+                        
+                        <ul class="hours-list mb-6">
+                            <li>
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Saturday</span>
+                                <span class="time">10:00 AM - 4:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Sunday</span>
+                                <span class="time">By Appointment</span>
+                            </li>
+                            <li>
+                                <span class="day">Holidays</span>
+                                <span class="time">Closed</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="border-t pt-6">
+                            <h4 class="font-bold mb-3" style="color: var(--dark-green);">Emergency Contact</h4>
+                            <p class="text-gray-600 mb-2">For urgent matters outside office hours:</p>
+                            <p class="text-xl font-bold gold-text">(559) 555-9999</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Card -->
+                    <div class="bg-white rounded-3xl shadow-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--dark-green);">Connect With Us</h3>
+                        
+                        <div class="flex gap-4 mb-6">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                        
+                        <p class="text-gray-600">Follow us on social media for the latest property listings, market updates, and real estate tips.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--dark-green);">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Quick answers to common questions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="bg-gray-50 rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="font-bold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle gold-text mr-2"></i>
+                        How soon can I schedule a consultation?
+                    </h3>
+                    <p class="text-gray-600">We typically respond within 24 hours and can schedule consultations for the same week, often within 48 hours.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="font-bold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle gold-text mr-2"></i>
+                        Do you offer virtual consultations?
+                    </h3>
+                    <p class="text-gray-600">Yes! We offer video consultations via Zoom, FaceTime, or Google Meet for your convenience.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="font-bold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle gold-text mr-2"></i>
+                        What should I bring to a consultation?
+                    </h3>
+                    <p class="text-gray-600">Just bring your questions! If you're buying, bring your pre-approval letter. If selling, any relevant property documents.</p>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-6" data-aos="fade-up">
+                    <h3 class="font-bold text-lg mb-2 flex items-center">
+                        <i class="fas fa-question-circle gold-text mr-2"></i>
+                        Is the consultation really free?
+                    </h3>
+                    <p class="text-gray-600">Absolutely! Your initial consultation is completely free with no obligations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20" style="background: linear-gradient(135deg, var(--dark-green) 0%, #2a5a45 100%);">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-4" data-aos="fade-up">Ready to Get Started?</h2>
+            <p class="text-white/90 text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up">Schedule your free consultation today and take the first step toward your real estate goals</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up">
+                <a href="#consultation" class="btn-gold px-8 py-4 rounded-full text-lg font-semibold inline-flex items-center justify-center">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Book Free Consultation
+                </a>
+                <a href="tel:+15595550123" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-dark-green transition inline-flex items-center justify-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    Call Us Now: (559) 555-0123
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-home text-3xl gold-text"></i>
+                        <span class="font-bold text-2xl">Oakhurst<span class="gold-text">CA</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Your trusted partner for real estate in Oakhurst, California. Professional, transparent, and dedicated to your success.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gold transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Home</a></li>
+                        <li><a href="properties.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Properties</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Services</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-chevron-right mr-2 text-sm"></i>Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Our Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Buy a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sell a Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Property Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Investment Advice</a></li>
+                        <li><a href="mortgage-calculator.html" class="text-gray-400 hover:text-white transition">Mortgage Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6 gold-text">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt gold-text mt-1"></i>
+                            <span class="text-gray-400">40307 CA-41, Oakhurst, CA 93644</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span class="text-gray-400">(559) 555-0123</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span class="text-gray-400">info@oakhurstrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Oakhurst CA Real Estate. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/three-animations.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('shadow-xl');
+            }
+        });
+        
+        // Loading Spinner
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.display = 'none';
+        });
+        
+        // Contact Form Submission
+        function submitContactForm() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const consent = document.getElementById('consent').checked;
+            
+            // Validate form
+            if (!firstName || !lastName || !email || !phone || !message || !consent) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            if (!isValidPhone(phone)) {
+                showNotification('Please enter a valid phone number', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('#contactForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('hidden');
+                }, 5000);
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 2000);
+        }
+        
+        // Email validation
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        
+        // Phone validation
+        function isValidPhone(phone) {
+            return /^[\d\s-+()]{10,}$/.test(phone);
+        }
+        
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-4 p-4 rounded-lg shadow-xl z-50 animate-slideIn ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            } text-white`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 
+                        'fa-info-circle'
+                    }"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Live chat button
+        function startLiveChat() {
+            showNotification('Live chat is currently offline. Please leave a message.', 'info');
+        }
+        
+        // Add smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
